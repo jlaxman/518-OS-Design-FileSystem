@@ -19,7 +19,7 @@ SOURCE = Path(
     "/home/ubuntu/.cursor/projects/workspace/assets/"
     "3ae1ed21-0ee3-4475-97fc-ea45c15ebacf.png"
 )
-OUTPUT = Path("/opt/cursor/artifacts/tholu_bommala_simple_puppet.mp4")
+OUTPUT = Path("/opt/cursor/artifacts/tholu_bommala_simple_puppet_v2.mp4")
 
 FPS = 24
 DURATION = 8.0
@@ -44,72 +44,73 @@ def oscillate(t: float, speed: float, amplitude: float, phase: float = 0.0) -> f
 
 
 JOINTS = (
-    # Balarama: mace hand, free hand, and two hinged lower legs.
+    # Balarama: forearms and lower legs only. The torso and head never move.
     Joint(
         "balarama_mace_arm",
-        (286, 365),
-        ((105, 170), (390, 150), (440, 330), (365, 515), (225, 485), (165, 330)),
-        lambda t: oscillate(t, 0.42, 4.0),
-        30,
+        (182, 490),
+        ((72, 275), (177, 275), (234, 430), (230, 535), (150, 545), (105, 430)),
+        lambda t: oscillate(t, 0.42, 5.5),
+        18,
     ),
     Joint(
         "balarama_free_arm",
-        (184, 390),
-        ((90, 320), (225, 305), (245, 570), (185, 675), (105, 625)),
-        lambda t: oscillate(t, 0.58, 5.0, 0.2),
-        22,
+        (297, 505),
+        ((267, 465), (336, 458), (355, 648), (294, 660)),
+        lambda t: oscillate(t, 0.58, 7.0),
+        15,
     ),
     Joint(
         "balarama_left_leg",
         (205, 690),
-        ((145, 620), (240, 620), (252, 875), (150, 885)),
-        lambda t: oscillate(t, 0.48, 2.2),
-        18,
+        ((155, 675), (235, 675), (232, 835), (155, 845)),
+        lambda t: oscillate(t, 0.48, 3.0),
+        12,
     ),
     Joint(
         "balarama_right_leg",
         (304, 690),
-        ((248, 620), (350, 620), (370, 875), (260, 885)),
-        lambda t: oscillate(t, 0.48, -2.2),
-        18,
+        ((245, 675), (328, 675), (330, 845), (248, 840)),
+        lambda t: oscillate(t, 0.48, -3.0),
+        12,
     ),
-    # Guards: very small rod-like hand/spear movement.
+    # Guards: tiny wrist/spear movements, with their bodies fixed.
     Joint(
         "left_guard_arm",
-        (430, 455),
-        ((390, 350), (500, 350), (520, 720), (405, 720)),
-        lambda t: oscillate(t, 0.52, 1.5),
-        18,
+        (423, 475),
+        ((390, 430), (458, 425), (461, 625), (405, 630)),
+        lambda t: oscillate(t, 0.52, 2.0),
+        12,
     ),
     Joint(
         "right_guard_arm",
-        (725, 455),
-        ((680, 350), (795, 350), (810, 720), (690, 720)),
-        lambda t: oscillate(t, 0.52, -1.5),
-        18,
+        (704, 475),
+        ((675, 430), (748, 425), (754, 625), (690, 630)),
+        lambda t: oscillate(t, 0.52, -2.0),
+        12,
     ),
-    # Duryodhana's dismissive hand.
+    # Duryodhana's extended forearm makes one plain dismissive gesture.
     Joint(
         "duryodhana_hand",
-        (885, 390),
-        ((745, 315), (1030, 300), (1050, 530), (820, 555), (750, 465)),
-        lambda t: oscillate(t, 0.46, 4.5, 0.35),
-        26,
+        (875, 400),
+        ((755, 350), (918, 345), (930, 480), (770, 500)),
+        lambda t: oscillate(t, 0.46, 6.0),
+        16,
     ),
-    # Attendants: restrained umbrella-hand and flywhisk arcs.
+    # The umbrella remains essentially vertical; only the hand shifts slightly.
     Joint(
         "umbrella_hand",
-        (1090, 390),
-        ((1020, 285), (1210, 270), (1230, 570), (1035, 580)),
-        lambda t: oscillate(t, 0.38, 2.0, 0.1),
-        22,
+        (1065, 405),
+        ((1015, 350), (1115, 345), (1120, 510), (1028, 515)),
+        lambda t: oscillate(t, 0.38, 1.5),
+        12,
     ),
+    # Far-right forearm and flywhisk move as one rigid leather piece.
     Joint(
         "flywhisk_arm",
-        (1345, 390),
-        ((1220, 150), (1585, 135), (1600, 575), (1300, 590), (1220, 450)),
-        lambda t: oscillate(t, 0.62, 5.0, 0.15),
-        28,
+        (1410, 395),
+        ((1360, 220), (1575, 120), (1595, 455), (1380, 485)),
+        lambda t: oscillate(t, 0.62, 6.0),
+        18,
     ),
 )
 
